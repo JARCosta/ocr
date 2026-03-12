@@ -1,0 +1,10 @@
+.git
+.env
+__pycache__
+*.pyc
+output/
+input/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/

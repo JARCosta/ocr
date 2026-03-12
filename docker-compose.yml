@@ -1,0 +1,23 @@
+services:
+  ocr:
+    build:
+      context: .
+      args:
+        # Set these to your host user's UID/GID so mounted output files
+        # are owned by you, not root.  Find yours with:  id -u  /  id -g
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    volumes:
+      - ./input:/app/input:ro
+      - ./output:/app/output
+    environment:
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-minicpm-v}
+    # Pass CLI args after the image name, e.g.:
+    #   docker compose run ocr --engine easyocr --raw
+    # Default: use Ollama engine
+    command: ["--engine", "ollama", "--raw"]
+
+    # On Linux, uncomment this so the container can reach Ollama on the host:
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
